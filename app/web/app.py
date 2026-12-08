@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -14,6 +14,11 @@ app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
 @app.get("/health")
 async def health():
     return {"status": "ok", "service": "nexgames"}
+
+
+@app.head("/health", include_in_schema=False)
+async def health_head():
+    return Response(status_code=200)
 
 
 @app.get("/api/games")
